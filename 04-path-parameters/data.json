@@ -1,0 +1,86 @@
+[
+  {
+    "id": 10,
+    "name": "Rahim",
+    "age": 20,
+    "class": 12,
+    "department": "Science",
+    "roll": 101,
+    "email": "rahim@example.com",
+    "city": "Dhaka",
+    "cgpa": 4.50,
+    "is_active": true
+  },
+  {
+    "id": 11,
+    "name": "Karim",
+    "age": 21,
+    "class": 12,
+    "department": "Commerce",
+    "roll": 102,
+    "email": "karim@example.com",
+    "city": "Chittagong",
+    "cgpa": 4.20,
+    "is_active": true
+  },
+  {
+    "id": 12,
+    "name": "Nusrat",
+    "age": 19,
+    "class": 11,
+    "department": "Science",
+    "roll": 103,
+    "email": "nusrat@example.com",
+    "city": "Dhaka",
+    "cgpa": 4.80,
+    "is_active": true
+  },
+  {
+    "id": 13,
+    "name": "Sakib",
+    "age": 22,
+    "class": 12,
+    "department": "Arts",
+    "roll": 104,
+    "email": "sakib@example.com",
+    "city": "Khulna",
+    "cgpa": 3.90,
+    "is_active": false
+  },
+  {
+    "id": 14,
+    "name": "Ayesha",
+    "age": 20,
+    "class": 11,
+    "department": "Commerce",
+    "roll": 105,
+    "email": "ayesha@example.com",
+    "city": "Rajshahi",
+    "cgpa": 4.60,
+    "is_active": true
+  },
+  {
+    "id": 15,
+    "name": "Hasan",
+    "age": 23,
+    "class": 12,
+    "department": "Science",
+    "roll": 106,
+    "email": "hasan@example.com",
+    "city": "Sylhet",
+    "cgpa": 3.70,
+    "is_active": false
+  },
+  {
+    "id": 16,
+    "name": "Mim",
+    "age": 18,
+    "class": 11,
+    "department": "Arts",
+    "roll": 107,
+    "email": "mim@example.com",
+    "city": "Dhaka",
+    "cgpa": 4.90,
+    "is_active": true
+  }
+]
