@@ -36,6 +36,7 @@ Before starting this tutorial, you should have basic knowledge of:
 - Python functions
 - Python lists and dictionaries
 - Basic Python programming
+- OOP concepts
 
 You don't need any previous experience with FastAPI.
 
