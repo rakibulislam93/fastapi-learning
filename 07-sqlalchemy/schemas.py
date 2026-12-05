@@ -1,0 +1,22 @@
+from pydantic import BaseModel, Field
+
+class TodoCreate(BaseModel):
+    title: str
+    description: str = Field(default="", max_length=300)
+    priority: int = Field(ge=1, le=6)
+
+
+class TodoUpdate(BaseModel):
+    title: str | None = None
+    description: str | None = None
+    priority: int | None = None
+    completed: bool | None = None
+
+
+
+class TodoResponse(BaseModel):
+    id: int
+    title: str
+    description: str
+    priority: int
+    completed: bool

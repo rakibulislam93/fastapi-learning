@@ -1,3 +1,6 @@
 __pycache__/
 *.py[cod]
 venv/
+
+07-sqlalchemy/__pycache__/
+07-sqlalchemy/database.db
