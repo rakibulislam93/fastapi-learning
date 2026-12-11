@@ -20,3 +20,16 @@ class TodoResponse(BaseModel):
     description: str
     priority: int
     completed: bool
+
+
+class UserCreate(BaseModel):
+    username: str
+    email: str
+    full_name: str | None = None
+    password: str
+
+
+
+class UserLogin(BaseModel):
+    username: str
+    password: str
