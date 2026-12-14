@@ -8,7 +8,7 @@ from typing import Annotated
 from models import User
 from pwdlib import PasswordHash
 import jwt
-from schemas import UserLogin
+from schemas import UserLogin, UserResponse, UserUpdate,ChangePassword
 from fastapi.security import OAuth2PasswordBearer
 from jwt.exceptions import InvalidTokenError
 from schemas import UserResponse
@@ -183,3 +183,52 @@ def get_all_users(
     return users
 
 
+@router.get("/me", response_model=UserResponse)
+def get_current_user_info(
+    current_user: User = Depends(get_current_user)
+):
+    return current_user
+
+@router.put("/me", response_model=UserResponse)
+def update_current_user_info(
+    user_update: UserUpdate,
+    db: db_dependency,
+    current_user: User = Depends(get_current_user)
+):
+    update_data = user_update.model_dump(exclude_unset=True)
+
+    for field, value in update_data.items():
+        setattr(current_user, field, value)
+
+    db.commit()
+    db.refresh(current_user)
+
+    return current_user
+
+
+@router.post("/change-password")
+def change_password(
+    password_data:ChangePassword,
+    db: db_dependency,
+    current_user: User = Depends(get_current_user)
+):
+    if not verify_password(
+        password_data.old_password,
+        current_user.hashed_password
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Old password is incorrect"
+        )
+
+    current_user.hashed_password = hash_password(
+        password_data.new_password
+    )
+    db.commit()
+
+    return JSONResponse(
+        status_code=200,
+        content={
+            "message": "Password changed successfully"
+        }
+    )

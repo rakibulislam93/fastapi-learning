@@ -29,6 +29,11 @@ class UserCreate(BaseModel):
     password: str
 
 
+class UserUpdate(BaseModel):
+    email: str | None = None
+    full_name: str | None = None
+    phone_number: str | None = None
+
 
 class UserLogin(BaseModel):
     username: str
@@ -42,3 +47,8 @@ class UserResponse(BaseModel):
     full_name: str | None = None
     is_active: bool
     phone_number: str | None = None
+
+
+class ChangePassword(BaseModel):
+    old_password: str
+    new_password: str
