@@ -11,6 +11,8 @@ import jwt
 from schemas import UserLogin
 from fastapi.security import OAuth2PasswordBearer
 from jwt.exceptions import InvalidTokenError
+from schemas import UserResponse
+
 
 SECRET_KEY = "rakib@@@$$$"
 ALGORITHM = "HS256"
@@ -171,3 +173,13 @@ def user_login(
             "token_type": "bearer"
         }
     )
+
+
+@router.get("/users", response_model=list[UserResponse])
+def get_all_users(
+    db: db_dependency
+):
+    users = db.query(User).all()
+    return users
+
+

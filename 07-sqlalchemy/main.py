@@ -15,8 +15,6 @@ app = FastAPI()
 
 app.include_router(auth_router)
 
-Base.metadata.create_all(bind=engine)  # Create the database tables
-
 db_dependency = Annotated[Session, Depends(get_db)]
 current_user_dependency = Annotated[models.User, Depends(get_current_user)]
 
@@ -149,3 +147,6 @@ def delete_todo(
         status_code=204,
         content={"message": "Todo deleted successfully"}
     )
+
+
+
