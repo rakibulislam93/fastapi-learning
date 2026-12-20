@@ -27,7 +27,7 @@ def get_todos(
     return db.query(Todo).filter(Todo.owner_id == current_user.id).all()
 
 
-@app.post("/todos", response_model=TodoResponse)
+@app.post("/todos", response_model=TodoResponse, status_code=201)
 def create_todo(
     todo: TodoCreate, 
     db: db_dependency,
@@ -120,7 +120,7 @@ def patch_todo(
     return todo
 
 
-@app.delete("/todos/{todo_id}")
+@app.delete("/todos/{todo_id}", status_code=204)
 def delete_todo(
     todo_id: int,
     db: db_dependency,
