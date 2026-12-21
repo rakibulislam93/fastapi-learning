@@ -1,13 +1,15 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from decouple import config
 
 # SQlite3 database URL
-DATABASE_URL = "sqlite:///database.db"
+# DATABASE_URL = "sqlite:///database.db"
+DATABASE_URL = config("DATABASE_URL")
+
 
 # Create a SQLAlchemy engine
 engine = create_engine(
-    url=DATABASE_URL,
-    connect_args={"check_same_thread": False}  # Required for SQLite
+    url=DATABASE_URL
 )
 
 SessionLocal = sessionmaker(
@@ -26,3 +28,4 @@ def get_db():
         yield db
     finally:
         db.close()
+
