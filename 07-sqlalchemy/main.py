@@ -150,3 +150,9 @@ def delete_todo(
 
 
 
+@app.get("/version")
+def get_version():
+    return {
+        "application": "My FastAPI",
+        "version": "2.0"
+    }
